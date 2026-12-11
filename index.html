@@ -1,523 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rodrigo Barrera | PhD Candidate & Researcher</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --primary: #1a2a3a;       /* Azul oscuro académico */
-            --accent: #c0392b;        /* Rojo ladrillo sutil para contrastes */
-            --gold: #d4af37;          /* Dorado suave para detalles */
-            --bg-body: #f0f2f5;
-            --bg-card: #ffffff;
-            --text-main: #2c3e50;
-            --text-light: #7f8c8d;
-            --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.08);
-            --shadow-hover: 0 20px 50px -10px rgba(0,0,0,0.15);
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-
-        body {
-            margin: 0;
-            font-family: 'Lato', sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.7;
-            background-image: linear-gradient(to bottom right, #eef2f3, #eef2f3); 
-        }
-
-        /* Layout Principal tipo 'Magazine' */
-        .wrapper {
-            max-width: 1100px;
-            margin: 40px auto;
-            background: var(--bg-card);
-            display: grid;
-            grid-template-columns: 300px 1fr; /* Sidebar fijo, contenido fluido */
-            box-shadow: var(--shadow-soft);
-            border-radius: 8px;
-            overflow: visible; /* Cambiado de hidden a visible para evitar cortes si el tooltip sale mucho */
-            min-height: 90vh;
-            position: relative; /* base de stacking */
-            z-index: 0;
-        }
-
-        /* Sidebar Izquierdo */
-        aside {
-            background-color: var(--primary);
-            color: white;
-            padding: 3rem 2rem;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border-top-left-radius: 8px;
-            border-bottom-left-radius: 8px;
-        }
-
-        aside::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 6px;
-            background: var(--gold);
-        }
-
-        .profile-header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            line-height: 1;
-            margin-bottom: 0.5rem;
-            font-weight: 700;
-        }
-
-        .profile-header h3 {
-            font-family: 'Lato', sans-serif;
-            font-weight: 300;
-            font-size: 1rem;
-            letter-spacing: 1px;
-            opacity: 0.8;
-            text-transform: uppercase;
-            margin-top: 0;
-            border-bottom: 1px solid rgba(255,255,255,0.2);
-            padding-bottom: 1.5rem;
-        }
-
-        .info-block {
-            margin-top: 2rem;
-        }
-
-        .info-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--gold);
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        .info-content a {
-            color: white;
-            text-decoration: none;
-            opacity: 0.9;
-            transition: opacity 0.2s;
-            display: block;
-            margin-bottom: 0.3rem;
-        }
-
-        .info-content a:hover {
-            opacity: 1;
-            text-decoration: underline;
-        }
-
-        .social-links {
-            margin-top: auto;
-            padding-top: 2rem;
-        }
-
-        /* Contenido Principal */
-        main {
-            padding: 4rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Pestañas de navegación superiores */
-        .top-nav {
-            display: flex;
-            border-bottom: 1px solid #e2e8f0;
-            margin-bottom: 3rem;
-            padding-bottom: 0;
-        }
-
-        .nav-tab {
-            padding: 0.8rem 1.5rem;
-            margin-right: 1rem;
-            text-decoration: none;
-            color: var(--text-light);
-            font-family: 'Lato', sans-serif;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-            position: relative;
-            transition: color 0.3s ease;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-        }
-
-        .nav-tab:hover {
-            color: var(--primary);
-        }
-
-        .nav-tab.active {
-            color: var(--primary);
-        }
-
-        .nav-tab::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background-color: var(--accent);
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-
-        .nav-tab:hover::after,
-        .nav-tab.active::after {
-            transform: scaleX(1);
-        }
-
-        /* Títulos de sección */
-        h2.section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            color: var(--primary);
-            margin-top: 0;
-            margin-bottom: 2rem;
-            position: relative;
-            display: inline-block;
-        }
-
-        h2.section-title::after {
-            content: "";
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 40px;
-            height: 3px;
-            background-color: var(--accent);
-        }
-
-        /* Textos */
-        p.bio {
-            font-size: 1.1rem;
-            color: #4a5568;
-            margin-bottom: 1.5rem;
-            max-width: 90%;
-        }
-
-        /* Grid de Cursos */
-        .teaching-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 4rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .university-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .uni-name {
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--text-light);
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        /* Botones de Cursos */
-        .course-link {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: white;
-            border: 1px solid #e2e8f0;
-            padding: 1.2rem;
-            margin-bottom: 0.8rem;
-            border-radius: 6px;
-            text-decoration: none;
-            color: var(--text-main);
-            font-weight: 600;
-            transition: var(--transition);
-            position: relative;
-            overflow: visible; /* permite ver el tooltip */
-            z-index: 1; /* Nivel base */
-        }
-
-        /* Barra vertical animada en el borde izquierdo del curso */
-        .course-link::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: var(--primary);
-            transform: scaleY(0);
-            transition: transform 0.3s ease;
-        }
-
-        .course-link:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            border-color: var(--primary);
-            z-index: 100; /* Corrección crítica: eleva el elemento sobre los demás al pasar el mouse */
-        }
-
-        .course-link:hover::before {
-            transform: scaleY(1);
-        }
-
-        .course-arrow {
-            font-size: 1.2rem;
-            color: var(--accent);
-        }
-
-        /* Tooltip con la descripción del curso */
-        .course-link::after {
-            content: attr(data-description);
-            position: absolute;
-            left: 1.2rem;
-            top: 100%;
-            margin-top: 0.6rem;
-            background: var(--primary);
-            color: #ffffff;
-            padding: 0.75rem 1rem;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            line-height: 1.4;
-            max-width: calc(100% - 2.4rem);
-            box-shadow: var(--shadow-soft);
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(6px);
-            transition: opacity 0.25s ease, transform 0.25s ease;
-            z-index: 9999; 
-        }
-
-        .course-link:hover::after {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Sección Publicaciones */
-        .publication-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .pub-item {
-            border-left: 3px solid #e2e8f0;
-            padding-left: 1.5rem;
-            transition: var(--transition);
-        }
-
-        .pub-item:hover {
-            border-left-color: var(--accent);
-        }
-
-        .pub-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin: 0 0 0.5rem 0;
-            line-height: 1.3;
-        }
-
-        .pub-meta {
-            font-size: 0.95rem;
-            color: #555;
-        }
-
-        .pub-link {
-            display: inline-block;
-            margin-top: 0.5rem;
-            font-size: 0.85rem;
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .pub-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .wrapper {
-                grid-template-columns: 1fr;
-                margin: 0;
-                min-height: 100vh;
-                border-radius: 0;
-            }
-            
-            aside {
-                padding: 3rem 2rem 2rem 2rem;
-                border-radius: 0;
-            }
-
-            main {
-                padding: 2rem;
-            }
-
-            .top-nav {
-                flex-wrap: wrap;
-                gap: 10px;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Página académica de Rodrigo Barrera: estadística, docencia, investigación y publicaciones.">
+  <title>Rodrigo Barrera | Página académica</title>
+  <link rel="stylesheet" href="assets/css/academic-2000.css">
 </head>
 <body>
-
-<div class="wrapper">
-    
-    <aside>
-        <div class="profile-header">
-            <h1>Rodrigo<br>Barrera</h1>
-            <h3>PhD Candidate in Statistics</h3>
-            
-            <div class="info-block">
-                <span class="info-label">Affiliation</span>
-                <p style="margin:0; font-size:0.95rem;">
-                    Universidad de Valparaíso<br>
-                    Facultad de Ciencias
-                </p>
-            </div>
-
-            <div class="info-block">
-                <span class="info-label">Research Interests</span>
-                <p style="margin:0; font-size:0.9rem; line-height:1.6;">
-                    • Causal Inference<br>
-                    • Statistical Computing<br>
-                    • Machine Learning<br>
-                    • Mathematical Logic
-                </p>
-            </div>
-        </div>
-
-        <div class="social-links">
-            <span class="info-label">Contact</span>
-            <div class="info-content">
-                <a href="mailto:ribg1987@proton.me">ribg1987@proton.me</a>
-                <a href="https://github.com/barrerag87" target="_blank">github.com/barrerag87</a>
-            </div>
-            <p style="font-size: 0.7rem; opacity: 0.5; margin-top: 20px;">Updated: Nov 2025</p>
-        </div>
-    </aside>
-
-    <main>
-        
-        <nav class="top-nav">
-            <a href="index.html" class="nav-tab active">Home</a>
-            <a href="blog.html" class="nav-tab">Blog</a>
-            <a href="ponencias.html" class="nav-tab">Ponencias</a>
-            <a href="assets/Poster 1.pdf" class="nav-tab">Posters</a>
+<div class="site-shell">
+  <header class="site-header" id="inicio">
+    <p class="site-kicker">Estadística · Ciencia · Docencia</p>
+    <h1>Rodrigo Barrera</h1>
+    <p class="site-role">Doctor en Estadística · Investigador · Docente</p>
+    <p class="site-affiliation">Facultad de Ciencias · Universidad de Valparaíso · Chile</p>
+  </header>
+  <div class="page-layout">
+    <aside class="sidebar" aria-label="Navegación académica">
+      <section class="side-panel">
+        <h2>Índice</h2>
+        <nav class="side-nav">
+          <ul>
+            <li><a href="#perfil">Perfil</a></li>
+            <li><a href="#formacion">Formación</a></li>
+            <li><a href="#docencia">Docencia</a></li>
+            <li><a href="#investigacion">Investigación</a></li>
+            <li><a href="#publicaciones">Publicaciones</a></li>
+            <li><a href="#trayectoria">Trayectoria</a></li>
+            <li><a href="repositories.html">Repositorios</a></li>
+          </ul>
         </nav>
+      </section>
+      <section class="side-panel">
+        <h2>Áreas de trabajo</h2>
+        <ul class="side-list">
+          <li>Inferencia causal</li>
+          <li>Estadística computacional</li>
+          <li>Métodos multivariados</li>
+          <li>Filosofía de la ciencia</li>
+        </ul>
+      </section>
+      <section class="side-panel">
+        <h2>Enlaces</h2>
+        <ul class="side-list">
+          <li><a href="https://github.com/barrerag87" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="assets/pdf/Poster%201.pdf">Póster de investigación</a></li>
+          <li><a href="courses/ucm-precalculo.html">Material de Precálculo</a></li>
+        </ul>
+      </section>
+      <p class="side-note">Facultad de Ciencias<br>Universidad de Valparaíso</p>
+    </aside>
+    <main>
+      <nav class="main-nav" aria-label="Secciones">
+        <a class="active" href="#perfil">Inicio</a>
+        <a href="#formacion">Formación</a>
+        <a href="#docencia">Docencia</a>
+        <a href="#investigacion">Investigación</a>
+        <a href="#publicaciones">Publicaciones</a>
+        <a href="repositories.html">Repositorios</a>
+      </nav>
 
-        <section style="margin-bottom: 4rem;">
-            <h2 class="section-title">About Me</h2>
-            <p class="bio">
-                I am currently pursuing a PhD in Statistics, focusing on causal inference, multivariate methods, and generalized additive models under the Rubin Causal Model framework.
-            </p>
-            <p class="bio">
-                I hold a degree in Statistical Engineering from Universidad de Valparaíso and a Master's in Philosophy of Science from USACH. My work bridges the gap between rigorous statistical modeling and the philosophical foundations of science.
-            </p>
-        </section>
+      <section id="perfil">
+        <h2 class="section-title">Perfil académico</h2>
+        <p>Soy doctor en Estadística, investigador y docente en la Facultad de Ciencias de la Universidad de Valparaíso. Mi trabajo reúne inferencia causal, modelación estadística y computación.</p>
+        <p>También tengo formación en Filosofía de las Ciencias. Me interesa conectar métodos rigurosos con preguntas sobre cómo se construye, interpreta y comunica la evidencia científica.</p>
+      </section>
 
-        <section>
-            <h2 class="section-title">Current Teaching</h2>
-            <p style="margin-bottom: 1.5rem; font-style: italic; color: var(--text-light);">
-                Select a course to access evaluations and materials.
-            </p>
+      <section id="formacion">
+        <h2 class="section-title">Formación</h2>
+        <dl class="definition-list">
+          <div><dt>Doctor en Estadística</dt><dd>Universidad de Valparaíso</dd></div>
+          <div><dt>Magíster en Filosofía de las Ciencias</dt><dd>Universidad de Santiago de Chile (USACH)</dd></div>
+          <div><dt>Ingeniero Estadístico</dt><dd>Universidad de Valparaíso</dd></div>
+        </dl>
+      </section>
 
-            <div class="teaching-grid">
-                <div class="university-group">
-                    <span class="uni-name">Universidad de Valparaíso</span>
-                    <a href="courses/uv-econometria.html" 
-                       class="course-link"
-                       data-description="Econometric methods for analyzing observational data, including regression, time series and causal inference tools with an applied focus.">
-                        <span>Econometría</span>
-                        <span class="course-arrow">→</span>
-                    </a>
-                </div>
+      <section id="docencia">
+        <h2 class="section-title">Docencia</h2>
+        <dl class="definition-list">
+          <div><dt>Universidad de Valparaíso</dt><dd>Econometría, métodos estadísticos, minería de datos, bases de datos, aprendizaje automático, diseño experimental y métodos multivariados.</dd></div>
+          <div><dt>Universidad Católica del Maule</dt><dd>Precálculo, Estadística Computacional, Métodos Numéricos, Dirección Financiera y Evaluación de Proyectos.</dd></div>
+          <div><dt>Pontificia Universidad Católica de Valparaíso</dt><dd>Simulación, Análisis Numérico y Análisis Multivariado.</dd></div>
+          <div><dt>Universidad de las Américas</dt><dd>Modelos lineales en el Diplomado en Bioestadística.</dd></div>
+          <div><dt>Universidad de Santiago de Chile</dt><dd>Lógica avanzada en el Magíster en Filosofía de las Ciencias.</dd></div>
+          <div><dt>Universidad de Playa Ancha</dt><dd>Docencia universitaria en jornada parcial.</dd></div>
+        </dl>
+      </section>
 
-                <div class="university-group">
-                    <span class="uni-name">Universidad Católica del Maule</span>
+      <section id="investigacion">
+        <h2 class="section-title">Investigación y proyectos</h2>
+        <p class="subheading">Líneas de trabajo</p>
+        <ul class="topic-list">
+          <li>Inferencia causal, marco causal de Rubin y métodos de emparejamiento por puntaje de propensión.</li>
+          <li>Modelos multivariados, modelos aditivos generalizados y aprendizaje automático.</li>
+          <li>Estadística computacional, simulación e inferencia para poblaciones finitas.</li>
+          <li>Filosofía de la ciencia, lógica y fundamentos de la inferencia estadística.</li>
+        </ul>
+        <p class="subheading">Proyectos y vinculación</p>
+        <ul class="project-list">
+          <li><strong>Coinvestigador, FONDECYT Regular 1251144 (2025–2028).</strong> Modelo predictivo del desempeño in vivo de dispositivos de ingeniería de tejidos para cicatrización de heridas. Universidad de Valparaíso.</li>
+          <li><strong>Coinvestigador (2024).</strong> Estimación del impacto de la Escuela de Medicina en el Valle del Aconcagua. Universidad de Valparaíso.</li>
+          <li><strong>Coorganizador (2025).</strong> Olimpiadas de Data Science de la Universidad Católica del Maule, actividad de divulgación estadística y ciencia de datos para estudiantes de enseñanza media.</li>
+        </ul>
+      </section>
 
-                    <a href="courses/ucm-precalculo.html" 
-                       class="course-link"
-                       data-description="Foundations of functions, limits and algebraic manipulation to prepare students for university-level calculus.">
-                        <span>Pre-Cálculo</span>
-                        <span class="course-arrow">→</span>
-                    </a>
+      <section id="publicaciones">
+        <h2 class="section-title">Publicaciones</h2>
+        <ol class="publication-list">
+          <li><span class="pub-year">2026</span> Barrera, R. y Henríquez-Roldán, C. F. <span class="pub-title">“A Pedagogical Approach to Teaching the Coefficient of Variation.”</span> <em>Teaching Statistics</em>.</li>
+          <li><span class="pub-year">2025</span> Henríquez-Roldán, C. F.; Bangdiwala, S. I.; Barrera-Guajardo, R. I.; Bustos-Rubilar, A. S. <span class="pub-title">“From Hypothesis to Conclusion: The Essential Role of Statistics in Science.”</span> <em>Research in Statistics</em>. <a href="https://doi.org/10.1080/27684520.2025.2450532" target="_blank" rel="noopener noreferrer">Artículo</a>.</li>
+          <li><span class="pub-year">2024</span> Henríquez-Roldán, C. F. y coautores. <span class="pub-title">“Cerros de Datos, donde la estadística se convierte en un paisaje educativo para todos.”</span> <em>Boletín de Bioestadística</em>.</li>
+          <li><span class="pub-year">2023</span> Caro Martín, A.; Barrera Guajardo, R.; Henríquez Roldán, C. F. <span class="pub-title">“Cincuenta y dos años de la estadística en la Universidad de Valparaíso.”</span> <em>Boletín de Bioestadística</em>.</li>
+          <li><span class="pub-year">2021</span> Barrera, R. <span class="pub-title">“Una revisión de la condicionalización bayesiana.”</span> <em>Culturas Científicas</em>.</li>
+        </ol>
+        <p class="subheading">Manuscritos en revisión</p>
+        <ul class="topic-list">
+          <li>“Exact Hypergeometric e-Processes for Time-Uniform Finite-Population Proportion Inference.”</li>
+          <li>“hungaro: Optimal 1:1 propensity-score matching in Stata via Hungarian assignment (SciPy).”</li>
+        </ul>
+      </section>
 
-                    <a href="courses/ucm-estadistica.html" 
-                       class="course-link"
-                       data-description="Introduction to computational statistics using R and Python, with emphasis on simulation and reproducible workflows.">
-                        <span>Estadística Computacional</span>
-                        <span class="course-arrow">→</span>
-                    </a>
+      <section id="trayectoria">
+        <h2 class="section-title">Experiencia profesional y herramientas</h2>
+        <ul class="experience-list">
+          <li><strong>Asesoría externa, Kaufmann S.A. (2023).</strong> Automatización del sistema de comisiones mediante SAS y SQL.</li>
+          <li><strong>Jefe de Omnicanal y CRM, Kaufmann S.A. (2013–2020).</strong> Programación en SAS, gestión de datos, análisis de inventario, proyecciones de venta, presupuestos y calibración de modelos.</li>
+          <li><strong>Analista de procesos, Universidad de Chile (2012–2013).</strong> Indicadores de gestión institucional, evaluación docente y minería de datos.</li>
+        </ul>
+        <p><strong>Herramientas:</strong> SAS, Stata, R, Python, SQL, MySQL, SPSS, Microsoft Access y Excel.</p>
+      </section>
 
-                    <a href="courses/ucm-metodos.html" 
-                       class="course-link"
-                       data-description="Numerical methods for solving linear systems, optimization problems and equations, with applications in data analysis.">
-                        <span>Métodos Numéricos</span>
-                        <span class="course-arrow">→</span>
-                    </a>
-
-                    <a href="courses/ucm-proyectos.html" 
-                       class="course-link"
-                       data-description="Project evaluation and financial decisions, including cash flow analysis, discount rates and risk in real-world contexts.">
-                        <span>Evaluación de Proyectos</span>
-                        <span class="course-arrow">→</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section style="margin-bottom: 4rem;">
-            <h2 class="section-title">Selected Publications</h2>
-            
-            <div class="publication-list">
-                <div class="pub-item">
-                    <h4 class="pub-title">From Hypothesis to Conclusion: The Essential Role of Statistics in Science.</h4>
-                    <div class="pub-meta">
-                        <strong>Henríquez-Roldán, C. F.; Bangdiwala, S. I.; Barrera-Guajardo, R. I.; Bustos-Rubilar, A. S.</strong> <em>Research in Statistics</em>.
-                    </div>
-                    <a href="https://www.tandfonline.com/doi/full/10.1080/27684520.2025.2450532?src=" class="pub-link" target="_blank">View Paper (PDF)</a>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <h2 class="section-title">Academic Resources</h2>
-            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                <div style="flex: 1; min-width: 200px;">
-                    <h4 style="text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 1rem;">Lecture Notes</h4>
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
-                        </div>
-                </div>
-<div style="flex: 1; min-width: 200px;">
-    <h4 style="text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 1rem;">
-        <a href="repositories.html" style="text-decoration: none; color: inherit;">
-            Code Repositories
-        </a>
-    </h4>
-    <div style="display: flex; flex-direction: column; gap: 8px;">
-    </div>
-</div>
-            </div>
-        </section>
-
+      <section>
+        <h2 class="section-title">Material académico</h2>
+        <ul class="resource-list">
+          <li><a href="repositories.html">Cuadernos y repositorios de código</a></li>
+          <li><a href="assets/pdf/Poster%201.pdf">Póster: Reducir el umbral del dulzor</a></li>
+          <li><a href="courses/ucm-precalculo.html">Material de Precálculo</a></li>
+        </ul>
+      </section>
     </main>
+  </div>
+  <footer class="site-footer">Página académica de Rodrigo Barrera · Universidad de Valparaíso</footer>
 </div>
-
 </body>
 </html>
